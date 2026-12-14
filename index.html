@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Beautiful Storage · Stockroom</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#006b58"/>
+        <path d="M8 12 18 7l10 5v12l-10 5-10-5zM8 12l10 5 10-5m-10 5v12M13 9.5l10 5v4" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      Beautiful Storage
+    </div>
+    <span class="site">Pier 08 &nbsp; / &nbsp; Packing room</span>
+    <span class="demo">Local demo</span>
+    <button id="reset">Reset demo</button>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div><h1>Stockroom</h1><p>Review supply levels and record movements by item.</p></div>
+      <div id="summary"></div>
+    </div>
+    <div class="columns">
+      <section class="panel catalog">
+        <div class="line"><h2>Inventory</h2><button id="filter" aria-pressed="false">Reorder only</button></div>
+        <input type="search" id="search" aria-label="Search by item name, SKU or bin" placeholder="Search by item, SKU or bin">
+        <div class="grid labels"><span>Item / SKU</span><span>Bin</span><span>On hand</span><span>Status</span></div>
+        <div id="items"></div>
+      </section>
+      <section class="panel detail">
+        <div class="line"><h2 id="name"></h2><span id="sku"></span></div>
+        <div class="metrics">
+          <div>On hand<strong id="stock"></strong></div>
+          <div>Weekly use<strong id="rate"></strong></div>
+          <div>Weeks left<strong id="cover"></strong></div>
+        </div>
+        <div class="line chart-title"><b>Units used</b><span>Last 13 weeks</span></div>
+        <div id="chart" role="img"></div>
+        <div id="order"></div>
+        <form id="move">
+          <label>Movement<select id="action"><option value="use">Use stock</option><option value="receive">Receive</option><option value="count">Set count</option></select></label>
+          <label>Units<input type="number" id="units" min="1" value="2" required step="1" max="999999"></label>
+          <button class="primary">Record</button>
+        </form>
+        <div class="feedback"><span role="status" id="message"></span><button id="retry" disabled>Retry last</button></div>
+      </section>
+    </div>
+    <section class="panel log">
+      <div class="line"><h2>Movement history</h2><span id="history-caption"></span></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Request</th><th>Time</th><th>Movement</th><th>Before</th><th>Change</th><th>After</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table></div>
+    </section>
+    <footer>Fictional inventory · Changes stay in this tab until you refresh or reset.</footer>
+  </main>
+</body>
+</html>
